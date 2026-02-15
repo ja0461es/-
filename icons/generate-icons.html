@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Icon Generator - SNS Blocker</title>
+</head>
+<body>
+  <p>このページをブラウザで開いて、各サイズのアイコンを右クリック→保存してください。</p>
+  <canvas id="c16" width="16" height="16"></canvas>
+  <canvas id="c48" width="48" height="48"></canvas>
+  <canvas id="c128" width="128" height="128"></canvas>
+  <script>
+    function drawIcon(canvas) {
+      const ctx = canvas.getContext("2d");
+      const s = canvas.width;
+
+      // Background circle
+      ctx.beginPath();
+      ctx.arc(s/2, s/2, s/2, 0, Math.PI * 2);
+      ctx.fillStyle = "#a78bfa";
+      ctx.fill();
+
+      // Shield shape
+      const cx = s/2, cy = s/2;
+      const sw = s * 0.5, sh = s * 0.6;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - sh/2);
+      ctx.quadraticCurveTo(cx + sw/2, cy - sh/2, cx + sw/2, cy - sh/6);
+      ctx.quadraticCurveTo(cx + sw/2, cy + sh/3, cx, cy + sh/2);
+      ctx.quadraticCurveTo(cx - sw/2, cy + sh/3, cx - sw/2, cy - sh/6);
+      ctx.quadraticCurveTo(cx - sw/2, cy - sh/2, cx, cy - sh/2);
+      ctx.fillStyle = "#1a1a2e";
+      ctx.fill();
+
+      // X mark
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = Math.max(1.5, s * 0.06);
+      ctx.lineCap = "round";
+      const xs = s * 0.15;
+      ctx.beginPath();
+      ctx.moveTo(cx - xs, cy - xs);
+      ctx.lineTo(cx + xs, cy + xs);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx + xs, cy - xs);
+      ctx.lineTo(cx - xs, cy + xs);
+      ctx.stroke();
+    }
+
+    ["c16", "c48", "c128"].forEach(id => {
+      const canvas = document.getElementById(id);
+      drawIcon(canvas);
+      // Convert to downloadable image
+      const img = document.createElement("img");
+      img.src = canvas.toDataURL("image/png");
+      img.style.display = "block";
+      img.style.margin = "8px";
+      const label = document.createElement("p");
+      label.textContent = `icon${canvas.width}.png - 右クリックで保存`;
+      canvas.parentNode.insertBefore(label, canvas.nextSibling);
+      canvas.parentNode.insertBefore(img, label.nextSibling);
+    });
+  </script>
+</body>
+</html>

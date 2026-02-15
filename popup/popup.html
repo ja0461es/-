@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNS Blocker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <header>
+      <h1>SNS Blocker</h1>
+      <div class="toggle-row main-toggle">
+        <span id="statusLabel">有効</span>
+        <label class="switch">
+          <input type="checkbox" id="enableToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <section class="site-list" id="siteList">
+      <!-- Sites populated by JS -->
+    </section>
+
+    <section class="custom-section">
+      <h2>カスタムドメイン追加</h2>
+      <div class="add-domain">
+        <input type="text" id="customDomain" placeholder="例: example.com">
+        <button id="addDomain" class="btn-add">追加</button>
+      </div>
+      <ul id="customList" class="custom-list">
+        <!-- Custom domains populated by JS -->
+      </ul>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
