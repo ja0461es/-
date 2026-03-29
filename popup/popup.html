@@ -33,6 +33,18 @@
         <!-- Custom domains populated by JS -->
       </ul>
     </section>
+
+    <section class="import-export-section">
+      <h2>インポート / エクスポート</h2>
+      <div class="import-buttons">
+        <button id="importFile" class="btn-import">ファイルから読込</button>
+        <button id="importFolder" class="btn-import">フォルダから読込</button>
+        <button id="exportDomains" class="btn-export">エクスポート</button>
+      </div>
+      <div id="importStatus" class="import-status"></div>
+      <input type="file" id="fileInput" accept=".txt,.csv" style="display:none">
+      <input type="file" id="folderInput" webkitdirectory multiple accept=".txt,.csv" style="display:none">
+    </section>
   </div>
   <script src="popup.js"></script>
 </body>

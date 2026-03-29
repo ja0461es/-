@@ -121,6 +121,99 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (e.key === "Enter") addDomainBtn.click();
   });
 
+  // Import / Export
+  const importFileBtn = document.getElementById("importFile");
+  const importFolderBtn = document.getElementById("importFolder");
+  const exportBtn = document.getElementById("exportDomains");
+  const fileInput = document.getElementById("fileInput");
+  const folderInput = document.getElementById("folderInput");
+  const importStatus = document.getElementById("importStatus");
+
+  function showStatus(msg, isError = false) {
+    importStatus.textContent = msg;
+    importStatus.style.color = isError ? "#ef4444" : "#34d399";
+    setTimeout(() => { importStatus.textContent = ""; }, 3000);
+  }
+
+  async function parseDomains(text) {
+    return text
+      .split(/[\r\n,]+/)
+      .map(line => line.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, ""))
+      .filter(d => /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}$/.test(d));
+  }
+
+  async function importDomainsFromText(text) {
+    const newDomains = await parseDomains(text);
+    let added = 0;
+    for (const d of newDomains) {
+      if (!customDomains.includes(d)) {
+        customDomains.push(d);
+        added++;
+      }
+    }
+    if (added > 0) {
+      await chrome.storage.local.set({ customDomains });
+      renderCustomDomains();
+    }
+    return added;
+  }
+
+  async function readFileAsText(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = e => resolve(e.target.result);
+      reader.onerror = () => reject(new Error("読み込みエラー"));
+      reader.readAsText(file);
+    });
+  }
+
+  importFileBtn.addEventListener("click", () => fileInput.click());
+  importFolderBtn.addEventListener("click", () => folderInput.click());
+
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+    fileInput.value = "";
+    try {
+      const text = await readFileAsText(file);
+      const added = await importDomainsFromText(text);
+      showStatus(`${added}件のドメインを追加しました`);
+    } catch {
+      showStatus("ファイルの読み込みに失敗しました", true);
+    }
+  });
+
+  folderInput.addEventListener("change", async () => {
+    const files = Array.from(folderInput.files).filter(f => /\.(txt|csv)$/i.test(f.name));
+    folderInput.value = "";
+    if (files.length === 0) {
+      showStatus("対応ファイル(.txt/.csv)が見つかりません", true);
+      return;
+    }
+    let totalAdded = 0;
+    for (const file of files) {
+      try {
+        const text = await readFileAsText(file);
+        totalAdded += await importDomainsFromText(text);
+      } catch {
+        // skip unreadable files
+      }
+    }
+    showStatus(`${files.length}ファイルから${totalAdded}件追加しました`);
+  });
+
+  exportBtn.addEventListener("click", () => {
+    const allDomains = customDomains.join("\n");
+    const blob = new Blob([allDomains], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "blocked-domains.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+    showStatus("エクスポートしました");
+  });
+
   renderSites();
   renderCustomDomains();
 });
