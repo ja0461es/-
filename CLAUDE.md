@@ -4,9 +4,9 @@
 
 | DB名 | Database URL | Data Source URL |
 |---|---|---|
-| 📥 Inbox DB | `69b1c8a7a7b949e5a5e1fe67ccbc26ae` | `collection://26415e83-2dbe-4ee5-a5d6-dc2d72e30508` |
-| 📚 Knowledge DB | `ccbd1a1391c24e88972605fb730badf8` | `collection://6f803e66-1ed7-455a-be01-8c9401620921` |
-| 💭 思想DB | `8849e8ea9148478692bee9466bd372c3` | `collection://ecef873e-3e4f-4438-98e8-1728bf5e4cb8` |
+| 📥 Inbox DB | `8fed897bab0b48a7a6ba821cb08ddd3c` | `collection://5e026468-33cc-4ad4-b8dc-f6595e964735` |
+| 📚 Knowledge DB | `9ec07c9c59a84067bd6640d28f3a0756` | `collection://a676abc1-3fb6-46d7-bec5-8b889f582dbe` |
+| 💭 思想DB | `31e03ad2416045378105ef2513b6caf4` | `collection://3198638f-8acd-4edc-9394-77981228cc7c` |
 
 ## 処理フロー
 
