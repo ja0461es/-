@@ -123,4 +123,45 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   renderSites();
   renderCustomDomains();
+  await initWikiSection();
 });
+
+async function initWikiSection() {
+  const apiKeyInput = document.getElementById("apiKeyInput");
+  const saveBtn = document.getElementById("saveApiKey");
+  const toggleBtn = document.getElementById("toggleKey");
+  const savedNotice = document.getElementById("apiKeySaved");
+  const openWikiBtn = document.getElementById("openWikiBtn");
+
+  // Load stored key (show masked placeholder if set)
+  const { apiKey } = await chrome.storage.local.get(["apiKey"]);
+  if (apiKey) {
+    apiKeyInput.placeholder = "設定済み（変更する場合は新しいキーを入力）";
+  }
+
+  // Toggle visibility
+  toggleBtn.addEventListener("click", () => {
+    apiKeyInput.type = apiKeyInput.type === "password" ? "text" : "password";
+  });
+
+  // Save key — basic format check only; actual validation happens on first API call
+  saveBtn.addEventListener("click", async () => {
+    const raw = apiKeyInput.value.trim();
+    if (!raw) return;
+    if (!raw.startsWith("sk-ant-")) {
+      apiKeyInput.style.borderColor = "#ef4444";
+      setTimeout(() => { apiKeyInput.style.borderColor = ""; }, 1500);
+      return;
+    }
+    await chrome.storage.local.set({ apiKey: raw });
+    apiKeyInput.value = "";
+    apiKeyInput.placeholder = "設定済み（変更する場合は新しいキーを入力）";
+    savedNotice.classList.remove("hidden");
+    setTimeout(() => savedNotice.classList.add("hidden"), 2000);
+  });
+
+  // Open Wiki in new tab
+  openWikiBtn.addEventListener("click", () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL("llm-wiki/wiki.html") });
+  });
+}

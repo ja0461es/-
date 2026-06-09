@@ -197,3 +197,84 @@ input:checked + .slider::before {
   opacity: 0.4;
   pointer-events: none;
 }
+
+/* ── LLM Wiki section ── */
+.wiki-section {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 4px;
+}
+
+.wiki-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.wiki-desc {
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.btn-wiki-open {
+  background: none;
+  border: none;
+  color: #a78bfa;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+.btn-wiki-open:hover { background: rgba(167, 139, 250, 0.15); }
+
+.api-key-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.api-key-row input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  background: #2a2a4a;
+  color: #e0e0e0;
+  font-size: 12px;
+  font-family: monospace;
+  outline: none;
+}
+.api-key-row input:focus { border-color: #a78bfa; }
+.api-key-row input::placeholder { color: #555; font-family: inherit; }
+
+.btn-eye {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  color: #a0a0a0;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0 8px;
+}
+.btn-eye:hover { border-color: #a78bfa; }
+
+.api-key-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.save-notice {
+  font-size: 11px;
+  color: #6ee7b7;
+}
+
+.api-key-note {
+  font-size: 10px;
+  color: #555;
+  line-height: 1.4;
+}

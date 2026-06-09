@@ -33,6 +33,23 @@
         <!-- Custom domains populated by JS -->
       </ul>
     </section>
+
+    <section class="wiki-section">
+      <div class="wiki-header">
+        <h2>LLM Wiki</h2>
+        <button id="openWikiBtn" class="btn-wiki-open" title="Wikiを開く">→</button>
+      </div>
+      <p class="wiki-desc">ブロック中に知識を深めるAI百科事典です。</p>
+      <div class="api-key-row">
+        <input type="password" id="apiKeyInput" placeholder="Claude API キー (sk-ant-…)" autocomplete="off" spellcheck="false">
+        <button id="toggleKey" class="btn-eye" title="表示/非表示">👁</button>
+      </div>
+      <div class="api-key-actions">
+        <button id="saveApiKey" class="btn-add">保存</button>
+        <span id="apiKeySaved" class="save-notice hidden">保存しました</span>
+      </div>
+      <p class="api-key-note">キーはデバイス内にのみ保存されます。外部には送信されません。</p>
+    </section>
   </div>
   <script src="popup.js"></script>
 </body>

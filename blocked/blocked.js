@@ -22,4 +22,9 @@ document.addEventListener("DOMContentLoaded", () => {
       window.close();
     }
   });
+
+  // LLM Wiki button
+  document.getElementById("openWiki").addEventListener("click", () => {
+    window.location.href = chrome.runtime.getURL("llm-wiki/wiki.html");
+  });
 });

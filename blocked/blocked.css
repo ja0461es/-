@@ -88,3 +88,14 @@ h1 {
   background: #8b5cf6;
   transform: translateY(-1px);
 }
+
+.btn-wiki {
+  background: transparent;
+  color: #a78bfa;
+  border: 1px solid #a78bfa;
+}
+
+.btn-wiki:hover {
+  background: rgba(167, 139, 250, 0.12);
+  transform: translateY(-1px);
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.anthropic.com;">
+  <title>LLM Wiki</title>
+  <link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+  <nav class="topnav">
+    <button id="backBtn" class="nav-btn" disabled>← 戻る</button>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="トピックを入力して Enter…" autocomplete="off" spellcheck="false">
+      <button id="searchBtn" class="nav-btn search-go">検索</button>
+    </div>
+    <button id="openPopupBtn" class="nav-btn settings-btn" title="API設定">⚙</button>
+  </nav>
+
+  <!-- Home view -->
+  <div id="homeView" class="view">
+    <div class="home-inner">
+      <h1 class="home-title">LLM Wiki</h1>
+      <p class="home-subtitle">SNSの代わりに、知識を深めましょう。</p>
+      <section class="history-section">
+        <h2>最近の記事</h2>
+        <ul id="recentList" class="recent-list">
+          <li class="empty">まだ記事はありません。上の検索欄からトピックを入力してください。</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <!-- Loading view -->
+  <div id="loading" class="view hidden">
+    <div class="loading-inner">
+      <div class="spinner"></div>
+      <p>「<span id="loadingTopic"></span>」の記事を生成中…</p>
+    </div>
+  </div>
+
+  <!-- Article view -->
+  <div id="articleView" class="view hidden">
+    <div class="article-wrap">
+      <div id="breadcrumbs" class="breadcrumbs"></div>
+      <h1 id="articleTitle" class="article-title"></h1>
+      <div id="articleContent" class="article-content"></div>
+    </div>
+  </div>
+
+  <!-- Error view -->
+  <div id="errorView" class="view hidden">
+    <div class="error-inner">
+      <p class="error-icon">⚠</p>
+      <p id="errorMsg" class="error-msg"></p>
+      <button class="btn" onclick="history.back()">戻る</button>
+    </div>
+  </div>
+
+  <!-- No API key view -->
+  <div id="noApiKey" class="view hidden">
+    <div class="error-inner">
+      <p class="error-icon">🔑</p>
+      <p class="error-msg">APIキーが設定されていません。</p>
+      <p class="error-sub">拡張機能のポップアップから Claude API キーを設定してください。</p>
+    </div>
+  </div>
+
+  <script src="wiki.js"></script>
+</body>
+</html>
